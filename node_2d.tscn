@@ -1,0 +1,179 @@
+[gd_scene load_steps=11 format=3 uid="uid://d0iupffusc61s"]
+
+[ext_resource type="Script" uid="uid://dvr8ypwrdodr0" path="res://node_2d.gd" id="1_wtcfe"]
+
+[sub_resource type="Theme" id="Theme_wtcfe"]
+default_font_size = 30
+
+[sub_resource type="Gradient" id="Gradient_wtcfe"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0e48y"]
+gradient = SubResource("Gradient_wtcfe")
+use_hdr = true
+fill_from = Vector2(0.35001254, 0.0045871558)
+fill_to = Vector2(0.48779744, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_epypp"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.09019608, 0.23137255, 0.16862746, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 50
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_wtcfe"]
+
+[sub_resource type="DPITexture" id="DPITexture_0e48y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtcfe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hol4"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09019608, 0.23137255, 0.16862746, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.25882354)
+shadow_size = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6r6c"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1.421563, 0, 0, 0.99607843)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+
+[node name="Node2D" type="Node2D"]
+modulate = Color(0.51063955, 0.98849195, 0.7479041, 1)
+self_modulate = Color(0.9225612, 0.79899776, 0.94141424, 1)
+script = ExtResource("1_wtcfe")
+
+[node name="ConfirmReset" type="AcceptDialog" parent="."]
+title = "أنتبه"
+position = Vector2i(300, -500)
+size = Vector2i(500, 250)
+theme = SubResource("Theme_wtcfe")
+ok_button_text = "تأكيد"
+dialog_text = "
+هل تريد إعادة تعيين العداد؟                             "
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI"]
+layout_mode = 0
+offset_left = -19.0
+offset_top = -18.0
+offset_right = 835.0
+offset_bottom = 1556.0
+texture = SubResource("GradientTexture2D_0e48y")
+
+[node name="Background" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043137256, 0.23921569, 0.18039216, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = 34.0
+offset_right = 773.0
+offset_bottom = 1132.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="UI/CenterContainer"]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/CenterContainer/MainVBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.16
+theme_override_constants/paragraph_spacing = 100
+theme_override_constants/shadow_offset_x = 100
+theme_override_constants/shadow_offset_y = 100
+theme_override_font_sizes/font_size = 120
+text = "سبحة"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionButton" type="OptionButton" parent="UI/CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_epypp")
+item_count = 6
+popup/item_0/text = "سبحان الله"
+popup/item_0/icon = SubResource("PlaceholderTexture2D_wtcfe")
+popup/item_0/id = 0
+popup/item_1/text = "الحمدلله"
+popup/item_1/icon = SubResource("DPITexture_0e48y")
+popup/item_1/id = 1
+popup/item_2/text = "الله اكبر"
+popup/item_2/icon = SubResource("AtlasTexture_wtcfe")
+popup/item_2/id = 2
+popup/item_3/text = "لا إله إلا الله "
+popup/item_3/id = 3
+popup/item_4/text = "اللهم صل وسلم وبارك على سيدنا محمد "
+popup/item_4/id = 4
+popup/item_5/text = "سبحان الله وبحمده سبحان الله العظيم "
+popup/item_5/id = 5
+
+[node name="CountLabel" type="Label" parent="UI/CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 120
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="UI/CenterContainer/MainVBox"]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_0hol4")
+text = "سبح"
+
+[node name="ResetButton" type="Button" parent="UI/CenterContainer/MainVBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_q6r6c")
+text = "إعادة تعيين "
+
+[connection signal="confirmed" from="ConfirmReset" to="." method="_on_confirm_reset_confirmed"]
+[connection signal="item_selected" from="UI/CenterContainer/MainVBox/OptionButton" to="." method="_on_OptionButton_item_selected"]
+[connection signal="pressed" from="UI/CenterContainer/MainVBox/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="UI/CenterContainer/MainVBox/ResetButton" to="." method="_on_button_2_pressed"]
